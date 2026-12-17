@@ -4,6 +4,12 @@
 
 Turn a topic you learned into a review chain that follows the forgetting curve: review about 1, 2, 4, 7 and 15 days after learning. Each round is a NextTodo task, the next round unlocks only after the one before is done, and a round due appears in Next. It is for light "due review" of knowledge points, not flashcards. Type topics on the plugin page (one per line, `Subject: topic` works), pick a preset, and press "Generate review plan".
 
+![Review page in English: type topics, generate review chains](screenshots/page-light-en.png)
+![The review panel in a task's details (dark mode)](screenshots/panel-dark-zh.png)
+![Settings: presets, intervals and reminders](screenshots/settings-light-zh.png)
+![Review page in Chinese](screenshots/page-light-zh.png)
+![Phone layout](screenshots/page-phone-zh.jpg)
+
 - Each line makes one chain: the plugin creates every round in the folder “复习计划” at the root and links them with dependencies. Round one is due today plus the first interval; every later round is due X days after the round before it is finished.
 - The list shows progress, status (Not started / In progress / Done / Chain broken) and the next date (or "X days after previous"); tap a row to open the round to review now.
 - A round's details show "Review plan · Round k/N · Next round X days after finishing"; the last round says "Last round".

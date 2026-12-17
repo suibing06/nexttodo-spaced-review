@@ -1,0 +1,21 @@
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px var(--nt-space);
+  border-radius: var(--nt-radius);
+  background: var(--nt-group);
+}
+
+.plan-line {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--nt-text);
+  overflow-wrap: anywhere;
+}
+
+.plan-name {
+  font-size: 13px;
+  color: var(--nt-text-variant);
+  overflow-wrap: anywhere;
+}

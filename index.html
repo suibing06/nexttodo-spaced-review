@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <main>
+      <div class="bar">
+        <span id="preset-label" class="label"></span>
+        <nt-select id="preset"></nt-select>
+      </div>
+      <div id="custom-row" class="custom" hidden>
+        <input id="custom" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" />
+        <p id="custom-hint" class="hint"></p>
+      </div>
+      <div class="compose">
+        <textarea id="input" rows="3" spellcheck="false"></textarea>
+        <div class="compose-foot">
+          <p id="msg" class="hint" role="status" aria-live="polite"></p>
+          <nt-button id="generate"></nt-button>
+        </div>
+      </div>
+      <section id="list" aria-live="polite"></section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

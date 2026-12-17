@@ -1,0 +1,15 @@
+{
+  "name": { "zh": "复习计划", "en": "Spaced Review" },
+  "description": { "zh": "学完一个知识点，按遗忘曲线自动生成逐轮复习的事项链", "en": "Turn a topic you learned into a chain of review tasks spaced along the forgetting curve" },
+  "author": { "name": "suibing06", "url": "https://github.com/suibing06" },
+  "version": "1.0.0",
+  "api": "1.0",
+  "categories": ["view", "tool"],
+  "icon": "icon.svg",
+  "screenshots": ["screenshots/page-light-zh.png", "screenshots/panel-dark-zh.png", "screenshots/page-phone-zh.png", "screenshots/page-light-en.png", "screenshots/settings-light-zh.png"],
+  "screens": ["phone", "computer"],
+  "permissions": ["read", "write"],
+  "pages": [{ "id": "review", "title": { "zh": "复习计划", "en": "Review" }, "icon": "icon.svg", "file": "index.html" }],
+  "panels": [{ "id": "detail", "at": "detail", "file": "detail.html" }],
+  "settings": "settings.html"
+}

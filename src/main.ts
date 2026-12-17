@@ -43,8 +43,6 @@ let config: ReviewConfig = defaultConfig();
 /** What is typed in the custom intervals box; kept apart so it isn't reset while typing. */
 let customText = "";
 let busy = false;
-/** Whether the preset or intervals were changed on this page since it last took the saved settings. */
-let presetDirty = false;
 let optionsLang = "";
 let renderSeq = 0;
 
@@ -107,12 +105,12 @@ function buildRow(item: ReviewItem, state: PlanState, nextText: string, t: Text)
     state.status === "broken" ? `${t.status.broken}${t.missing(state.missing.map((index) => index + 1))}` : t.status[state.status];
   sub.append(badge);
   const progress = document.createElement("span");
-  progress.className = "seg";
+  progress.className = "dot";
   progress.textContent = t.rounds(state.done, state.total);
   sub.append(progress);
   if (nextText) {
     const next = document.createElement("span");
-    next.className = "seg";
+    next.className = "dot";
     next.textContent = nextText;
     sub.append(next);
   }
@@ -176,8 +174,6 @@ async function render() {
 async function persistConfig() {
   try {
     await writeConfig(config);
-    // Saved: from here on the saved settings and this page agree, and a settings dialog saving something else wins.
-    presetDirty = false;
   } catch {
     // The choice is saved again when a plan is made; a failed save here shouldn't interrupt what is being typed.
   }
@@ -228,17 +224,13 @@ async function generatePlans() {
   updateControls();
   let created = 0;
   try {
-    // Reminders come from the settings as last saved. The preset and intervals are the ones chosen here; where this
-    // page's selection hasn't been touched, the settings page's default is used.
+    // Reminders come from the settings as last saved; the preset and intervals are the ones chosen here.
     const stored = await readConfig();
-    const wanted: ReviewConfig = presetDirty ? { ...stored, preset: config.preset, steps } : { ...stored };
+    const wanted: ReviewConfig = { ...stored, preset: config.preset, steps };
     if (JSON.stringify(wanted) !== JSON.stringify(stored)) await writeConfig(wanted);
-    presetDirty = false;
-    config = wanted;
-    if (wanted.preset === "custom") customText = wanted.steps.join(", ");
     const folderId = await ensureFolder();
     for (const line of lines) {
-      await addItem(await createPlan(line, wanted.steps, wanted, folderId));
+      await addItem(await createPlan(line, steps, wanted, folderId));
       created++;
     }
     topicInput.value = "";
@@ -266,14 +258,12 @@ select.addEventListener("change", () => {
   } else {
     config = { ...config, preset, steps: presetSteps(preset) };
   }
-  presetDirty = true;
   void persistConfig();
   void render();
 });
 
 customInput.addEventListener("input", () => {
   customText = customInput.value;
-  if (config.preset === "custom") presetDirty = true;
   updateControls();
 });
 
@@ -281,7 +271,6 @@ customInput.addEventListener("change", () => {
   const steps = parseSteps(customText);
   if (!steps) return;
   config = { ...config, preset: "custom", steps };
-  presetDirty = true;
   void persistConfig();
 });
 
@@ -298,26 +287,7 @@ topicInput.addEventListener("keydown", (event) => {
 
 generate.addEventListener("click", () => void generatePlans());
 
-/** While this page's preset hasn't been touched, catches up with a default or reminder setting saved in the settings. */
-async function syncConfig() {
-  if (presetDirty || busy) return;
-  const stored = await readConfig();
-  if (JSON.stringify(stored) === JSON.stringify(config)) return;
-  config = stored;
-  customText = stored.steps.join(", ");
-  void render();
-}
-
-window.addEventListener("focus", () => void syncConfig());
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") void syncConfig();
-});
-
-nt.on("data", () => {
-  // Storage is part of the plugin's own data, so the settings dialog saving brings a `data` event here too.
-  void syncConfig();
-  void render();
-});
+nt.on("data", () => void render());
 nt.on("context", () => void render());
 
 void (async () => {

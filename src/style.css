@@ -71,8 +71,6 @@ main[data-layout="wide"] #preset {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border-radius: var(--nt-radius);
-  background: var(--nt-group);
 }
 
 #input {
@@ -117,12 +115,18 @@ main[data-layout="wide"] #preset {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px 10px;
+  gap: 4px 8px;
   margin-top: 4px;
 }
 
-.row-sub .seg {
+.row-sub .dot {
   white-space: nowrap;
+}
+
+.row-sub .dot::before {
+  content: "·";
+  margin-right: 8px;
+  color: var(--nt-text-variant);
 }
 
 #list nt-button {

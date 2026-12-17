@@ -16,11 +16,12 @@ import { type Text, presetName, say } from "./text";
 
 type NtSelect = HTMLElement & { value: string };
 type NtSwitch = HTMLElement & { checked: boolean };
+type NtTime = HTMLElement & { value: string };
 
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
-const presetHeading = $("#preset-heading");
-const remindHeading = $("#remind-heading");
+const presetCard = $("#preset-card");
+const remindCard = $("#remind-card");
 const presetSelect = $<NtSelect>("#preset");
 const customRow = $("#custom-row");
 const customInput = $<HTMLInputElement>("#custom");
@@ -29,7 +30,7 @@ const remindSwitch = $<NtSwitch>("#remind");
 const remindLabel = $("#remind-label");
 const remindSub = $("#remind-sub");
 const timeLabel = $("#time-label");
-const time = $<HTMLInputElement>("#time");
+const time = $<NtTime>("#time");
 const save = $("#save");
 
 let config: ReviewConfig = defaultConfig();
@@ -56,8 +57,8 @@ function updateControls() {
 function render() {
   const t = say();
   document.documentElement.lang = nt.context.language;
-  presetHeading.textContent = t.settingsPreset;
-  remindHeading.textContent = t.settingsRemind;
+  presetCard.setAttribute("label", t.settingsPreset);
+  remindCard.setAttribute("label", t.settingsRemind);
   presetSelect.setAttribute("aria-label", t.settingsPreset);
   drawOptions(t);
   if (presetSelect.value !== config.preset) presetSelect.value = config.preset;

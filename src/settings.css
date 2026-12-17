@@ -4,14 +4,7 @@ main {
   padding: var(--nt-space);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-h2 {
-  margin: 12px 0 0 var(--nt-space);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--nt-text-variant);
+  gap: calc(var(--nt-space) * 1.5);
 }
 
 .field {
@@ -19,8 +12,6 @@ h2 {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border-radius: var(--nt-radius);
-  background: var(--nt-group);
 }
 
 #preset {
@@ -57,11 +48,6 @@ h2 {
   display: none;
 }
 
-.rows {
-  display: flex;
-  flex-direction: column;
-}
-
 #time {
   min-height: 44px;
 }
@@ -69,7 +55,6 @@ h2 {
 .actions {
   display: flex;
   justify-content: flex-end;
-  margin-top: 8px;
 }
 
 #save {

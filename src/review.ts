@@ -167,8 +167,7 @@ export function parseLines(text: string): ParsedLine[] {
 /** A round's task title: the topic with its round out of the whole chain. */
 export const roundTitle = (title: string, round: number, total: number) => `复习 ${title}（${round}/${total}）`;
 
-/** The folder for every plan, made once if it isn't there. On API 1.0 it is an ordinary folder at the root; the plugin
- * finds it again by the id it kept, or by its name, and makes a new one when it is gone. */
+/** The folder for every plan, made once if it isn't there. It is this plugin's own folder, so no read or write permission is needed. */
 export async function ensureFolder(): Promise<string> {
   const { folders } = await nt.data();
   const all = folders ?? [];
@@ -179,22 +178,13 @@ export async function ensureFolder(): Promise<string> {
     kept = undefined;
   }
   if (typeof kept === "string" && all.some((folder) => folder.id === kept)) return kept;
-  const named = all.find((folder) => folder.parent_id === null && folder.name === "复习计划");
-  if (named) {
-    await nt.storage.set(KEYS.folder, named.id);
-    return named.id;
+  const mine = all.find((folder) => folder.plugin?.id === nt.context.plugin && folder.plugin.access === "edit");
+  if (mine) {
+    await nt.storage.set(KEYS.folder, mine.id);
+    return mine.id;
   }
   const id = nt.id();
-  try {
-    await nt.apply([{ op: "folder.create", id, name: "复习计划" }]);
-  } catch (error) {
-    // Another device may have made the folder just now: the same name at the root is a conflict.
-    if ((error as { code?: unknown }).code !== "conflict") throw error;
-    const again = (await nt.data()).folders.find((folder) => folder.parent_id === null && folder.name === "复习计划");
-    if (!again) throw error;
-    await nt.storage.set(KEYS.folder, again.id);
-    return again.id;
-  }
+  await nt.apply([{ op: "folder.create", id, name: "复习计划", access: "edit" }]);
   await nt.storage.set(KEYS.folder, id);
   return id;
 }
